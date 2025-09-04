@@ -1,25 +1,27 @@
 import logo from './logo.svg';
 import './App.css';
+import LearningComponent from './Components/Learning-examples/LearningComponent';
+import Counter from './Components/counter/Counter'
+
+import TodoApp from './Components/todo/TodoApp'
+import LoginComponent from './Components/todo/LoginComponent';
+import WelcomeComponent from './Components/todo/WelcomeComponent';
+
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <TodoApp/>
+      {/* <LoginComponent/> */}
+      {/* <WelcomeComponent/> */}
     </div>
   );
 }
+
+
+
+
+
+
 
 export default App;
