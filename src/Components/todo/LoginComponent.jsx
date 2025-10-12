@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from './security/AuthContext'
 
 export default function LoginComponent(){
 
@@ -13,6 +14,8 @@ export default function LoginComponent(){
 
     const navigate = useNavigate()
 
+    const authContext = useAuth()
+
     function handleUsernameChange(event){
         setUsername(event.target.value)
     }
@@ -20,21 +23,15 @@ export default function LoginComponent(){
         setPassword(event.target.value)
 
     }
-    function handleSubmit(){
-        if(username === 'Nandu' && password === 'dummy'){
-            console.log('success')
-            setShowSuccessMessage(true)
-            setShowErrorMessage(false)
-            navigate('/welcome')
+    async function handleSubmit(){
+        if(await authContext.login(username,password)){
+            navigate(`/welcome/${username}`)
         } else {
-            console.log('failure')
-            setShowSuccessMessage(false)
             setShowErrorMessage(true)
         }
     }
     return (
         <div className ='Login'>
-            {showSuccessMessage && <div className = 'successMessage'>Authenticated Successfully</div>}
             {showErrorMessage && <div className = 'errorMessage'>Authentication failed.
                                         Please check your credentials.</div>}
             <div className ='LoginForm'>
